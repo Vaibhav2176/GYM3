@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-base: #07070A;
+  --color-surface: #111116;
+  --color-volt: #C6FF00;
+  --color-ember: #FF4D1A;
+  --color-offwhite: #F4F1EA;
+  --color-muted: #A0A0AA;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: #07070A;
+  color: #F4F1EA;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Global text inheritance - ensure no element inherits browser black */
+p, span, h1, h2, h3, h4, h5, h6, a, label, li {
+  color: inherit;
+}
+
+/* Explicit Semantic Text Utility Overrides */
+.text-primary {
+  color: #F4F1EA !important;
+}
+
+.text-secondary {
+  color: #D2D0CA !important;
+}
+
+.text-muted {
+  color: #A0A0AA !important;
+}
+
+/* Ensure all form controls never default to browser black text */
+input, select, textarea, button {
+  color: #F4F1EA;
+  font-family: inherit;
+}
+
+select option {
+  color: #F4F1EA;
+  background-color: #111116;
+}
+
+/* Animated Equalizer Bars for Audio UI */
+@keyframes eq-bounce-1 {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+@keyframes eq-bounce-2 {
+  0%, 100% { height: 85%; }
+  50% { height: 30%; }
+}
+@keyframes eq-bounce-3 {
+  0%, 100% { height: 40%; }
+  50% { height: 95%; }
+}
+
+.animate-eq-1 {
+  animation: eq-bounce-1 0.7s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bounce-2 0.55s ease-in-out infinite;
+}
+.animate-eq-3 {
+  animation: eq-bounce-3 0.8s ease-in-out infinite;
+}
+
+::selection {
+  background: #C6FF00;
+  color: #07070A;
+}
+
+/* Display Font & Anti-Wrapping Utilities */
+.font-display {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+.heading-nowrap {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+/* Fluid Heading Font Sizes: Guaranteed to fit without breaking */
+.text-hero-fluid {
+  font-size: clamp(2.6rem, 12vw, 14rem);
+  line-height: 0.85;
+}
+
+.text-chapter-fluid {
+  font-size: clamp(2.2rem, 9.5vw, 9.5rem);
+  line-height: 0.88;
+}
+
+.text-section-fluid {
+  font-size: clamp(2.2rem, 6.5vw, 6.5rem);
+  line-height: 0.92;
+}
+
+/* Stat Card Container & Non-Wrapping Fluid Typography */
+.stat-card {
+  container-type: inline-size;
+  overflow: hidden !important;
+}
+
+.stat-number-row {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  line-height: 1 !important;
+}
+
+.stat-number {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2rem, 13.5cqw, 3.8rem);
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.stat-unit {
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+  font-size: clamp(0.72rem, 4.3cqw, 1.25rem);
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  margin-left: 0.25rem;
+  font-weight: 700;
+  color: #C6FF00;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+/* Outlined Text with High-Contrast Visible Fallbacks */
+.text-stroke-volt {
+  color: #C6FF00;
+  -webkit-text-stroke: 2px #C6FF00;
+  -webkit-text-fill-color: rgba(198, 255, 0, 0.25);
+  paint-order: stroke fill;
+}
+
+.text-stroke-white {
+  color: #F4F1EA;
+  -webkit-text-stroke: 2px rgba(244, 241, 234, 0.75);
+  -webkit-text-fill-color: rgba(244, 241, 234, 0.2);
+  paint-order: stroke fill;
+}
+
+.text-stroke-ember {
+  color: #FF4D1A;
+  -webkit-text-stroke: 2px #FF4D1A;
+  -webkit-text-fill-color: rgba(255, 77, 26, 0.25);
+  paint-order: stroke fill;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23232D;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6FF00;
+}
+
+/* Film Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Marquee Keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-shockwave-expand {
+  animation: shockwaveExpand 0.38s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+/* Focus-visible accessibility */
+:focus-visible {
+  outline: 2px solid #C6FF00;
+  outline-offset: 3px;
+}
+
+/* Prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
